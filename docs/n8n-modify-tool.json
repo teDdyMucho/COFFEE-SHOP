@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "toolDescription": "Change an existing reservation: new date, new start time and/or new number of guests (max 8). Needs BOTH the reference number and the email address used to book. Pass only what changes; use an empty string for date or time and 0 for guests to keep the current value. Only call this after the customer has confirmed the change.",
+        "method": "POST",
+        "url": "={{ $('Webhook-chatbot').item.json.body.apiBaseUrl }}/api/automation/reservations/modify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"referenceNumber\": {{ JSON.stringify($fromAI('referenceNumber', 'Reservation reference number, e.g. DB-7KQ2M9XA', 'string')) }},\n  \"email\": {{ JSON.stringify($fromAI('email', 'Email address used for the reservation', 'string')) }},\n  \"newDate\": {{ JSON.stringify($fromAI('newDate', 'New date as YYYY-MM-DD, or empty string to keep the current date', 'string')) }},\n  \"newTime\": {{ JSON.stringify($fromAI('newTime', 'New start time as 24-hour HH:MM, or empty string to keep the current time', 'string')) }},\n  \"newGuests\": {{ JSON.stringify($fromAI('newGuests', 'New number of guests 1 to 8, or 0 to keep the current number', 'number') || null) }}\n}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "c8e5d3f2-7b4a-4a1f-8d9c-3e2f6a8b0d41",
+      "name": "modify_reservation",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1344,
+        800
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Header Auth account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "modify_reservation": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

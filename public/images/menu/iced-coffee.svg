@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-label="Illustration of a tall glass of iced coffee">
+<rect width="600" height="450" fill="#D9C5B2"/>
+<ellipse cx="300" cy="372" rx="230" ry="22" fill="#2C1810" opacity=".12"/>
+<path d="M218 96h164l-22 270a14 14 0 0 1-14 12h-92a14 14 0 0 1-14-12z" fill="#FFFFFF" opacity=".55"/>
+<path d="M226 170h148l-17 196a12 12 0 0 1-12 10h-90a12 12 0 0 1-12-10z" fill="#6F4E37"/>
+<path d="M226 170h148l-3 40c-50 22-96-18-142 4z" fill="#F5EBDD" opacity=".85"/>
+<rect x="246" y="150" width="46" height="46" rx="8" fill="#FFFFFF" opacity=".85" transform="rotate(-12 269 173)"/>
+<rect x="304" y="158" width="46" height="46" rx="8" fill="#FFFFFF" opacity=".8" transform="rotate(14 327 181)"/>
+<rect x="270" y="212" width="42" height="42" rx="8" fill="#FFFFFF" opacity=".35" transform="rotate(8 291 233)"/>
+<path d="M330 60l-34 300" stroke="#2C1810" stroke-width="10" stroke-linecap="round"/>
+<path d="M218 96h164" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+</svg>

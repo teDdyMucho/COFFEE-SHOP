@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Daily Brew Café — Good Coffee. Better Moments.</title>
+  <meta name="description" content="Browse the menu, check table availability and reserve a table at The Daily Brew Café.">
+  <meta name="theme-color" content="#2C1810">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="The Daily Brew Café — home (reloads the page)">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="coffee"></i></span>
+        <span class="brand-name" data-biz="name">The Daily Brew Café</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <i data-lucide="menu" aria-hidden="true"></i>
+        <span class="visually-hidden">Toggle navigation</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#bestsellers">Bestsellers</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a class="btn btn-small btn-light" href="#reservations">Reserve a table</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-biz="hoursLabel">Open Monday – Saturday</p>
+          <h1 id="hero-title" data-biz="tagline">Good Coffee. Better Moments.</h1>
+          <p class="hero-lead" data-biz="description">A neighbourhood café serving carefully sourced coffee, fresh pastries and comforting meals.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#reservations">Reserve a table</a>
+            <a class="btn btn-ghost-light" href="#menu">View the menu</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="/images/hero.svg" width="640" height="640" alt="A cup of latte with rosetta latte art, seen from above">
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="section intro" aria-labelledby="intro-title">
+      <div class="container intro-grid">
+        <div>
+          <p class="eyebrow">Welcome</p>
+          <h2 id="intro-title">Slow mornings, honest coffee</h2>
+        </div>
+        <div class="intro-points">
+          <article>
+            <i data-lucide="bean" aria-hidden="true"></i>
+            <h3>Carefully sourced</h3>
+            <p>Single-origin and house-blend beans, roasted in small batches and ground to order.</p>
+          </article>
+          <article>
+            <i data-lucide="croissant" aria-hidden="true"></i>
+            <h3>Baked every morning</h3>
+            <p>Croissants, ensaymada and cakes come out of our oven before the doors open.</p>
+          </article>
+          <article>
+            <i data-lucide="armchair" aria-hidden="true"></i>
+            <h3>Room to stay</h3>
+            <p>Tables for two to eight. Reserve ahead and your seat will be waiting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="section section-tint" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">This season</p>
+          <h2 id="featured-title">Featured on the menu</h2>
+        </div>
+        <div class="card-grid" id="featured-grid" aria-live="polite" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section class="section" id="bestsellers" aria-labelledby="bestsellers-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Guest favourites</p>
+          <h2 id="bestsellers-title">Our bestsellers</h2>
+        </div>
+        <div class="card-grid" id="bestsellers-grid" aria-live="polite" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-dark" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-art">
+          <img src="/images/about.svg" width="560" height="420" loading="lazy" alt="Illustration of a barista counter with an espresso machine, cups and a pour-over stand">
+        </div>
+        <div>
+          <p class="eyebrow">Our story</p>
+          <h2 id="about-title">About <span data-biz="name">The Daily Brew Café</span></h2>
+          <p data-biz="description">A neighbourhood café serving carefully sourced coffee, fresh pastries and comforting meals.</p>
+          <p>We believe a good cup is the start of a better moment — a pause before work, a long catch-up with a friend, a quiet hour with a book. Everything on our menu is prepared to order by people who care about getting it right.</p>
+          <a class="btn btn-light" href="#menu">Explore the menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Food &amp; drinks</p>
+          <h2 id="menu-title">The menu</h2>
+          <p class="section-sub">Prices are in Philippine Peso. Availability is updated live by our staff.</p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="search-field">
+            <label class="visually-hidden" for="menu-search">Search the menu</label>
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input id="menu-search" type="search" placeholder="Search by name or description" autocomplete="off" maxlength="80">
+          </div>
+          <div class="filter-chips" id="menu-filters" role="group" aria-label="Filter by category"></div>
+        </div>
+
+        <p class="menu-status" id="menu-status" role="status" aria-live="polite"></p>
+        <div class="card-grid" id="menu-grid" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <!-- Reservation call-to-action -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div>
+          <h2 id="cta-title">Planning a visit?</h2>
+          <p>Reserve in under a minute and get an instant confirmation with your reference number.</p>
+        </div>
+        <a class="btn btn-dark" href="#reservations">Reserve a table</a>
+      </div>
+    </section>
+
+    <!-- Reservations -->
+    <section class="section section-tint" id="reservations" aria-labelledby="reservations-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Reservations</p>
+          <h2 id="reservations-title">Reserve a table</h2>
+          <p class="section-sub">Tables are held for <span data-biz="reservationDurationMinutes">90</span> minutes. <span data-biz="hoursLabel">Open Monday – Saturday</span>.</p>
+        </div>
+
+        <div class="reservation-layout">
+          <div class="panel" id="reservation-panel">
+            <form id="reservation-form" novalidate>
+              <h3>Your details</h3>
+              <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+              <div class="form-alert" id="reservation-alert" role="alert" hidden></div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="res-first-name">First name <span aria-hidden="true">*</span></label>
+                  <input id="res-first-name" name="firstName" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="res-first-name-error">
+                  <p class="field-error" id="res-first-name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="res-last-name">Last name <span aria-hidden="true">*</span></label>
+                  <input id="res-last-name" name="lastName" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="res-last-name-error">
+                  <p class="field-error" id="res-last-name-error"></p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="res-email">Email address <span aria-hidden="true">*</span></label>
+                  <input id="res-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="res-email-error">
+                  <p class="field-error" id="res-email-error"></p>
+                </div>
+                <div class="field">
+                  <label for="res-phone">Phone number <span aria-hidden="true">*</span></label>
+                  <input id="res-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required placeholder="+63 9XX XXX XXXX" aria-describedby="res-phone-error">
+                  <p class="field-error" id="res-phone-error"></p>
+                </div>
+              </div>
+
+              <div class="field field-narrow">
+                <label for="res-guests">Guests <span aria-hidden="true">*</span></label>
+                <select id="res-guests" name="guests" required aria-describedby="res-guests-error"></select>
+                <p class="field-error" id="res-guests-error"></p>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="res-date-label">Date <span aria-hidden="true">*</span></span>
+                <input id="res-date" name="date" type="hidden">
+                <div class="calendar" id="res-calendar" role="group" aria-labelledby="res-date-label" aria-describedby="res-calendar-legend res-date-error">
+                  <div class="calendar-head">
+                    <button class="calendar-nav" type="button" id="res-cal-prev" aria-label="Previous month"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+                    <p class="calendar-title" id="res-cal-title" aria-live="polite"></p>
+                    <button class="calendar-nav" type="button" id="res-cal-next" aria-label="Next month"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+                  </div>
+                  <div class="calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+                  <div class="calendar-grid" id="res-cal-grid"></div>
+                </div>
+                <p class="calendar-legend" id="res-calendar-legend">
+                  <span class="legend-item"><span class="legend-swatch is-available" aria-hidden="true"></span>Available</span>
+                  <span class="legend-item"><span class="legend-swatch is-full" aria-hidden="true"></span>Fully booked</span>
+                  <span class="legend-item"><span class="legend-swatch is-closed" aria-hidden="true"></span>Closed</span>
+                </p>
+                <p class="field-error" id="res-date-error"></p>
+              </div>
+
+              <div class="field">
+                <label for="res-time">Time <span aria-hidden="true">*</span></label>
+                <select id="res-time" name="time" required aria-describedby="res-time-error res-time-hint">
+                  <option value="">Choose a date first</option>
+                </select>
+                <p class="field-error" id="res-time-error"></p>
+              </div>
+              <p class="field-hint" id="res-time-hint" role="status" aria-live="polite"></p>
+
+              <div class="field">
+                <label for="res-requests">Special requests <span class="optional">(optional)</span></label>
+                <textarea id="res-requests" name="specialRequests" rows="3" maxlength="500" aria-describedby="res-requests-error"></textarea>
+                <p class="field-error" id="res-requests-error"></p>
+              </div>
+
+              <p class="form-note">We use these details only to manage your reservation. See our <a href="/privacy">privacy notice</a>.</p>
+
+              <button class="btn btn-dark btn-block" type="submit" id="reservation-submit">
+                <span class="btn-label">Confirm reservation</span>
+                <span class="spinner" aria-hidden="true" hidden></span>
+              </button>
+            </form>
+
+            <div class="confirmation" id="reservation-confirmation" tabindex="-1" hidden>
+              <div class="confirmation-icon" aria-hidden="true"><i data-lucide="check"></i></div>
+              <h3 id="confirmation-title">Your reservation is confirmed</h3>
+              <p id="confirmation-message">Please keep your reference number. You will need it, together with your email address, to look up this reservation.</p>
+              <p class="reference" aria-label="Reference number"><span id="confirmation-reference"></span></p>
+              <dl class="detail-list" id="confirmation-details"></dl>
+              <button class="btn btn-outline" type="button" id="reservation-again">Make another reservation</button>
+            </div>
+          </div>
+
+          <aside class="panel panel-plain" aria-labelledby="lookup-title">
+            <h3 id="lookup-title">Find my reservation</h3>
+            <p class="form-note">Enter the reference number from your confirmation and the email address used to book.</p>
+            <form id="lookup-form" novalidate>
+              <div class="field">
+                <label for="lookup-reference">Reference number</label>
+                <input id="lookup-reference" name="referenceNumber" type="text" autocomplete="off" maxlength="20" placeholder="DB-XXXXXXXX" required aria-describedby="lookup-reference-error">
+                <p class="field-error" id="lookup-reference-error"></p>
+              </div>
+              <div class="field">
+                <label for="lookup-email">Email address</label>
+                <input id="lookup-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="lookup-email-error">
+                <p class="field-error" id="lookup-email-error"></p>
+              </div>
+              <button class="btn btn-outline btn-block" type="submit" id="lookup-submit">
+                <span class="btn-label">Find reservation</span>
+                <span class="spinner" aria-hidden="true" hidden></span>
+              </button>
+            </form>
+            <div id="lookup-result" role="status" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="section" id="visit" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Find us</p>
+          <h2 id="visit-title">Hours &amp; contact</h2>
+        </div>
+        <div class="visit-grid">
+          <article class="visit-card">
+            <i data-lucide="clock" aria-hidden="true"></i>
+            <h3>Operating hours</h3>
+            <p data-biz="hoursLabel">Open Monday – Saturday</p>
+            <p class="muted">Last reservation starts <span data-biz="lastSeating"></span>.</p>
+          </article>
+          <article class="visit-card">
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <h3>Address</h3>
+            <p data-biz="address"></p>
+          </article>
+          <article class="visit-card">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <h3>Contact</h3>
+            <p><a data-biz-link="phone" href="#visit"></a></p>
+            <p><a data-biz-link="email" href="#visit"></a></p>
+          </article>
+          <article class="visit-card">
+            <i data-lucide="share-2" aria-hidden="true"></i>
+            <h3>Follow us</h3>
+            <ul class="social-list" id="social-links"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand" data-biz="name">The Daily Brew Café</p>
+        <p data-biz="tagline">Good Coffee. Better Moments.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="#visit">Contact</a></li>
+          <li><a href="/privacy">Privacy notice</a></li>
+          <li><a href="/login">Staff sign-in</a></li>
+        </ul>
+      </nav>
+      <p class="footer-legal">© <span id="footer-year">2026</span> <span data-biz="name">The Daily Brew Café</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Brew Assistant chatbot -->
+  <div class="chat" id="chat">
+    <button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-window">
+      <i data-lucide="message-circle" aria-hidden="true"></i>
+      <span class="visually-hidden">Open Brew Assistant chat</span>
+    </button>
+
+    <section class="chat-window" id="chat-window" role="dialog" aria-labelledby="chat-title" hidden>
+      <header class="chat-header">
+        <div class="chat-avatar" aria-hidden="true"><i data-lucide="coffee"></i></div>
+        <div class="chat-heading">
+          <h2 id="chat-title">Brew Assistant</h2>
+          <p>AI assistant · replies may take a moment</p>
+        </div>
+        <button class="chat-icon-btn" id="chat-clear" type="button" title="Clear conversation">
+          <i data-lucide="trash-2" aria-hidden="true"></i>
+          <span class="visually-hidden">Clear conversation</span>
+        </button>
+        <button class="chat-icon-btn" id="chat-close" type="button" title="Close chat">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span class="visually-hidden">Close chat</span>
+        </button>
+      </header>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>
+
+      <div class="chat-typing" id="chat-typing" hidden>
+        <span class="visually-hidden">Brew Assistant is typing</span>
+        <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
+      </div>
+
+      <div class="chat-quick" id="chat-quick" role="group" aria-label="Quick actions"></div>
+
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <label class="visually-hidden" for="chat-input">Message Brew Assistant</label>
+        <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Type your message…" required></textarea>
+        <button class="chat-send" id="chat-send" type="submit">
+          <i data-lucide="send" aria-hidden="true"></i>
+          <span class="visually-hidden">Send message</span>
+        </button>
+      </form>
+      <p class="chat-privacy">Messages are processed by our AI assistant. <a href="/privacy">Privacy notice</a></p>
+    </section>
+  </div>
+
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

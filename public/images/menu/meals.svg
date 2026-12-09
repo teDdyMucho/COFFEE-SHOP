@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-label="Illustration of a meal on a plate with a fork and knife">
+<rect width="600" height="450" fill="#F5EBDD"/>
+
+<circle cx="300" cy="225" r="150" fill="#FFFFFF" stroke="#D9C5B2" stroke-width="6"/>
+<circle cx="300" cy="225" r="108" fill="none" stroke="#D9C5B2" stroke-width="3"/>
+<path d="M238 236a62 50 0 0 1 124 0z" fill="#C98F4E"/>
+<circle cx="322" cy="196" r="30" fill="#FFFFFF" stroke="#D9C5B2" stroke-width="3"/><circle cx="322" cy="196" r="13" fill="#E3A63A"/>
+<path d="M232 246h136c0 26-30 40-68 40s-68-14-68-40z" fill="#6F4E37"/>
+<path d="M250 262c16 8 34 10 50 10" stroke="#8DA05B" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M96 110v90M82 110v50a14 14 0 0 0 28 0v-50M96 200v150" stroke="#6F4E37" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M504 350V110c-22 20-28 70-24 110h24" stroke="#6F4E37" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

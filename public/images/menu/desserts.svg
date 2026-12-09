@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-label="Illustration of a slice of layered cake">
+<rect width="600" height="450" fill="#D9C5B2"/>
+<ellipse cx="300" cy="372" rx="230" ry="22" fill="#2C1810" opacity=".12"/>
+<ellipse cx="300" cy="352" rx="190" ry="26" fill="#FFFFFF"/>
+<path d="M170 330V210l260-50v170z" fill="#F5EBDD"/>
+<path d="M170 210l260-50-90-40-170 60z" fill="#6F4E37"/>
+<path d="M170 250l260-50v22l-260 50zM170 292l260-50v20l-260 50z" fill="#6F4E37" opacity=".8"/>
+<path d="M170 210c30 14 40 30 60 6s40 20 70-8 40 10 60-14 40 0 70-34" fill="none" stroke="#2C1810" stroke-width="10" stroke-linecap="round"/>
+<circle cx="300" cy="128" r="18" fill="#A3271B"/><path d="M300 110c4-16 14-24 26-26" stroke="#2C1810" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

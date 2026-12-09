@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-label="Latte art seen from above">
+<rect width="640" height="640" fill="#6F4E37"/>
+
+<circle cx="320" cy="320" r="270" fill="#D9C5B2"/>
+<circle cx="320" cy="320" r="252" fill="#F5EBDD"/>
+<circle cx="320" cy="320" r="196" fill="#FFFFFF"/>
+<circle cx="320" cy="320" r="170" fill="#8A6245"/>
+<circle cx="320" cy="320" r="170" fill="none" stroke="#6F4E37" stroke-width="10"/>
+<path d="M228 250c46-30 138-30 184 0c-46 34-138 34-184 0z" fill="#F5EBDD" opacity="0.95"/><path d="M239 276c40.5-30 121.5-30 162 0c-40.5 34-121.5 34-162 0z" fill="#F5EBDD" opacity="0.8999999999999999"/><path d="M250 302c35-30 105-30 140 0c-35 34-105 34-140 0z" fill="#F5EBDD" opacity="0.85"/><path d="M261 328c29.5-30 88.5-30 118 0c-29.5 34-88.5 34-118 0z" fill="#F5EBDD" opacity="0.7999999999999999"/><path d="M272 354c24-30 72-30 96 0c-24 34-72 34-96 0z" fill="#F5EBDD" opacity="0.75"/><path d="M283 380c18.5-30 55.5-30 74 0c-18.5 34-55.5 34-74 0z" fill="#F5EBDD" opacity="0.7"/>
+<path d="M320 210v200" stroke="#8A6245" stroke-width="5" stroke-linecap="round"/>
+<path d="M320 196c-14-14-34-4-30 14 3 12 18 20 30 30 12-10 27-18 30-30 4-18-16-28-30-14z" fill="#F5EBDD"/>
+<rect x="506" y="296" width="96" height="48" rx="24" fill="#FFFFFF"/>
+
+</svg>

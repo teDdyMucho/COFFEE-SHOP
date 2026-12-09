@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# SQLite databases and backups
+database/*.sqlite
+database/*.sqlite-*
+backups/
+
+*.log
+.DS_Store
+Thumbs.db

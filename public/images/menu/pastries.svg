@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-label="Illustration of a butter croissant on a plate">
+<rect width="600" height="450" fill="#D9C5B2"/>
+<ellipse cx="300" cy="372" rx="230" ry="22" fill="#2C1810" opacity=".12"/>
+<ellipse cx="300" cy="340" rx="200" ry="34" fill="#FFFFFF"/>
+<path d="M130 300c10-90 80-160 170-160s160 70 170 160c-30 10-60-6-70-30-20 30-60 44-100 44s-80-14-100-44c-10 24-40 40-70 30z" fill="#C98F4E"/>
+<path d="M200 270c20-70 60-110 100-126M300 144c40 16 80 56 100 126M250 300c10-80 30-130 50-156M350 300c-10-80-30-130-50-156" fill="none" stroke="#6F4E37" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+<path d="M150 292c14-60 50-110 96-134" fill="none" stroke="#F5EBDD" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+</svg>

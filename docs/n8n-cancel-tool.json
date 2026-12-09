@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "toolDescription": "Cancel a reservation for the customer. Needs BOTH the reference number (like DB-7KQ2M9XA) and the email address used to book. Only call this after the customer has explicitly confirmed they want to cancel that specific booking.",
+        "method": "POST",
+        "url": "={{ $('Webhook-chatbot').item.json.body.apiBaseUrl }}/api/automation/reservations/cancel",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"referenceNumber\": {{ JSON.stringify($fromAI('referenceNumber', 'Reservation reference number, e.g. DB-7KQ2M9XA', 'string')) }},\n  \"email\": {{ JSON.stringify($fromAI('email', 'Email address used for the reservation', 'string')) }}\n}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "b7d4c2e1-6a3f-4f0e-9c8b-2d1e5f7a9c30",
+      "name": "cancel_reservation",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1216,
+        800
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Header Auth account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "cancel_reservation": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff sign-in — The Daily Brew Café</title>
+  <meta name="theme-color" content="#2C1810">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <a class="login-brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="coffee"></i></span>
+      <span>The Daily Brew Café</span>
+    </a>
+    <h1>Staff sign-in</h1>
+    <p class="form-note">Authorised staff only. Accounts are created by the system administrator.</p>
+
+    <form id="login-form" novalidate>
+      <div class="form-alert" id="login-alert" role="alert" hidden></div>
+      <div class="field">
+        <label for="login-username">Username or email</label>
+        <input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="login-username-error">
+        <p class="field-error" id="login-username-error"></p>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="login-password-error">
+        <p class="field-error" id="login-password-error"></p>
+      </div>
+      <button class="btn btn-dark btn-block" type="submit" id="login-submit">
+        <span class="btn-label">Sign in</span>
+        <span class="spinner" aria-hidden="true" hidden></span>
+      </button>
+    </form>
+    <p class="form-note login-back"><a href="/">← Back to the website</a></p>
+  </main>
+
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

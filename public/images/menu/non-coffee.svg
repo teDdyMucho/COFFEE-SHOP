@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-label="Illustration of a matcha latte with a tea leaf">
+<rect width="600" height="450" fill="#F5EBDD"/>
+<ellipse cx="300" cy="372" rx="230" ry="22" fill="#2C1810" opacity=".12"/>
+<ellipse cx="300" cy="356" rx="170" ry="20" fill="#FFFFFF" stroke="#D9C5B2" stroke-width="4"/>
+<path d="M410 232h26a44 44 0 0 1 0 88h-34" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+<path d="M190 200h220v70a110 84 0 0 1-220 0z" fill="#FFFFFF"/>
+<ellipse cx="300" cy="200" rx="110" ry="24" fill="#FFFFFF" stroke="#D9C5B2" stroke-width="4"/>
+<ellipse cx="300" cy="202" rx="94" ry="17" fill="#8DA05B"/>
+<path d="M270 204c14-16 44-16 60-2-16 12-46 14-60 2z" fill="#F5EBDD"/>
+<path d="M300 150c-30-34-10-78 30-92 14 40 4 76-30 92z" fill="#6E8442"/>
+<path d="M302 146c4-30 12-54 26-84" fill="none" stroke="#F5EBDD" stroke-width="3" stroke-linecap="round"/>
+</svg>

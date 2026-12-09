@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — The Daily Brew Café</title>
+  <meta name="theme-color" content="#2C1810">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Skip to main content</a>
+
+  <header class="admin-topbar">
+    <button class="nav-toggle" id="admin-nav-toggle" type="button" aria-expanded="false" aria-controls="admin-nav">
+      <i data-lucide="menu" aria-hidden="true"></i><span class="visually-hidden">Toggle navigation</span>
+    </button>
+    <span class="admin-title">The Daily Brew Café · Admin</span>
+    <span class="admin-user" id="admin-user"></span>
+  </header>
+
+  <div class="admin-shell">
+    <nav class="admin-nav" id="admin-nav" aria-label="Admin">
+      <ul>
+        <li><button type="button" data-view="dashboard" aria-current="page"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</button></li>
+        <li><button type="button" data-view="reservations"><i data-lucide="calendar-check" aria-hidden="true"></i>Reservations</button></li>
+        <li><button type="button" data-view="menu"><i data-lucide="utensils" aria-hidden="true"></i>Menu Management</button></li>
+        <li><button type="button" data-view="tables"><i data-lucide="armchair" aria-hidden="true"></i>Table Management</button></li>
+        <li><button type="button" data-view="settings"><i data-lucide="settings" aria-hidden="true"></i>Business Settings</button></li>
+        <li class="admin-nav-end"><a href="/" target="_blank" rel="noopener"><i data-lucide="external-link" aria-hidden="true"></i>View website</a></li>
+        <li><button type="button" id="logout-button"><i data-lucide="log-out" aria-hidden="true"></i>Logout</button></li>
+      </ul>
+    </nav>
+
+    <main class="admin-main" id="admin-main" tabindex="-1">
+      <!-- Dashboard -->
+      <section class="admin-view" id="view-dashboard" aria-labelledby="dashboard-title">
+        <div class="view-head">
+          <h1 id="dashboard-title">Dashboard</h1>
+          <button class="btn btn-outline btn-small" type="button" id="dashboard-refresh">Refresh</button>
+        </div>
+        <p class="muted" id="dashboard-updated"></p>
+        <div class="form-alert" id="sheet-sync-alert" role="status" hidden></div>
+        <div class="stat-grid" id="stat-grid"></div>
+        <h2 class="sub-title">Next reservations</h2>
+        <div class="table-wrap"><table class="data-table" id="dashboard-upcoming"></table></div>
+      </section>
+
+      <!-- Reservations -->
+      <section class="admin-view" id="view-reservations" aria-labelledby="reservations-title" hidden>
+        <div class="view-head"><h1 id="reservations-title">Reservations</h1></div>
+        <form class="toolbar" id="reservation-filters">
+          <div class="field">
+            <label for="filter-search">Search</label>
+            <input id="filter-search" type="search" placeholder="Name, email, phone or reference" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="filter-date">Date</label>
+            <input id="filter-date" type="date">
+          </div>
+          <div class="field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="no_show">No-show</option>
+            </select>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-dark btn-small" type="submit">Apply</button>
+            <button class="btn btn-outline btn-small" type="button" id="filter-reset">Reset</button>
+          </div>
+        </form>
+        <p class="muted" id="reservations-summary" role="status" aria-live="polite"></p>
+        <div class="table-wrap"><table class="data-table" id="reservations-table"></table></div>
+        <div class="pager" id="reservations-pager"></div>
+      </section>
+
+      <!-- Menu -->
+      <section class="admin-view" id="view-menu" aria-labelledby="menu-title" hidden>
+        <div class="view-head">
+          <h1 id="menu-title">Menu Management</h1>
+          <button class="btn btn-dark btn-small" type="button" id="menu-add">Add product</button>
+        </div>
+        <div class="toolbar">
+          <div class="field">
+            <label for="menu-filter-search">Search</label>
+            <input id="menu-filter-search" type="search" placeholder="Product name or description" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="menu-filter-category">Category</label>
+            <select id="menu-filter-category"><option value="">All categories</option></select>
+          </div>
+        </div>
+        <p class="muted" id="menu-summary" role="status" aria-live="polite"></p>
+        <div class="table-wrap"><table class="data-table" id="menu-table"></table></div>
+      </section>
+
+      <!-- Tables -->
+      <section class="admin-view" id="view-tables" aria-labelledby="tables-title" hidden>
+        <div class="view-head">
+          <h1 id="tables-title">Table Management</h1>
+          <button class="btn btn-dark btn-small" type="button" id="table-add">Add table</button>
+        </div>
+        <p class="muted">Deactivated tables keep their existing reservations but cannot receive new ones.</p>
+        <div class="table-wrap"><table class="data-table" id="tables-table"></table></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="admin-view" id="view-settings" aria-labelledby="settings-title" hidden>
+        <div class="view-head"><h1 id="settings-title">Business Settings</h1></div>
+        <form class="panel settings-form" id="settings-form" novalidate>
+          <div class="form-alert" id="settings-alert" role="alert" hidden></div>
+          <fieldset>
+            <legend>Business information</legend>
+            <div class="form-row">
+              <div class="field"><label for="set-shop_name">Coffee shop name</label><input id="set-shop_name" name="shop_name" type="text" maxlength="80" aria-describedby="set-shop_name-error"><p class="field-error" id="set-shop_name-error"></p></div>
+              <div class="field"><label for="set-tagline">Tagline</label><input id="set-tagline" name="tagline" type="text" maxlength="120" aria-describedby="set-tagline-error"><p class="field-error" id="set-tagline-error"></p></div>
+            </div>
+            <div class="field"><label for="set-description">Business description</label><textarea id="set-description" name="description" rows="3" maxlength="600" aria-describedby="set-description-error"></textarea><p class="field-error" id="set-description-error"></p></div>
+            <div class="field"><label for="set-address">Address</label><input id="set-address" name="address" type="text" maxlength="200" aria-describedby="set-address-error"><p class="field-error" id="set-address-error"></p></div>
+            <div class="form-row">
+              <div class="field"><label for="set-phone">Contact number</label><input id="set-phone" name="phone" type="tel" maxlength="30" aria-describedby="set-phone-error"><p class="field-error" id="set-phone-error"></p></div>
+              <div class="field"><label for="set-email">Email address</label><input id="set-email" name="email" type="email" maxlength="254" aria-describedby="set-email-error"><p class="field-error" id="set-email-error"></p></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Hours and reservations</legend>
+            <div class="form-row form-row-3">
+              <div class="field"><label for="set-opening_time">Opening time</label><input id="set-opening_time" name="opening_time" type="time" aria-describedby="set-opening_time-error"><p class="field-error" id="set-opening_time-error"></p></div>
+              <div class="field"><label for="set-closing_time">Closing time</label><input id="set-closing_time" name="closing_time" type="time" aria-describedby="set-closing_time-error"><p class="field-error" id="set-closing_time-error"></p></div>
+              <div class="field"><label for="set-reservation_duration_minutes">Reservation duration (minutes)</label><input id="set-reservation_duration_minutes" name="reservation_duration_minutes" type="number" min="15" max="480" step="5" aria-describedby="set-reservation_duration_minutes-error"><p class="field-error" id="set-reservation_duration_minutes-error"></p></div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="set-auto_confirm_reservations">New online reservations</label>
+                <select id="set-auto_confirm_reservations" name="auto_confirm_reservations">
+                  <option value="true">Confirm automatically when a table is available</option>
+                  <option value="false">Hold as Pending until staff confirm</option>
+                </select>
+              </div>
+              <div class="field"><label for="set-data_retention_days">Keep customer details for (days, 0 = keep indefinitely)</label><input id="set-data_retention_days" name="data_retention_days" type="number" min="0" max="3650" aria-describedby="set-data_retention_days-error"><p class="field-error" id="set-data_retention_days-error"></p></div>
+            </div>
+            <div class="field">
+              <span class="field-label" id="closed-days-label">Closed on (no reservations accepted)</span>
+              <div class="check-row" id="closed-days" role="group" aria-labelledby="closed-days-label">
+                <label><input type="checkbox" data-closed-day="0"> Sunday</label>
+                <label><input type="checkbox" data-closed-day="1"> Monday</label>
+                <label><input type="checkbox" data-closed-day="2"> Tuesday</label>
+                <label><input type="checkbox" data-closed-day="3"> Wednesday</label>
+                <label><input type="checkbox" data-closed-day="4"> Thursday</label>
+                <label><input type="checkbox" data-closed-day="5"> Friday</label>
+                <label><input type="checkbox" data-closed-day="6"> Saturday</label>
+              </div>
+              <input type="hidden" id="set-closed_days">
+              <p class="field-error" id="set-closed_days-error"></p>
+            </div>
+            <p class="form-note">Changing hours or duration affects new reservations only. Existing reservations keep their times.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Social media links</legend>
+            <div class="form-row form-row-3">
+              <div class="field"><label for="set-facebook_url">Facebook</label><input id="set-facebook_url" name="facebook_url" type="url" maxlength="300" placeholder="https://" aria-describedby="set-facebook_url-error"><p class="field-error" id="set-facebook_url-error"></p></div>
+              <div class="field"><label for="set-instagram_url">Instagram</label><input id="set-instagram_url" name="instagram_url" type="url" maxlength="300" placeholder="https://" aria-describedby="set-instagram_url-error"><p class="field-error" id="set-instagram_url-error"></p></div>
+              <div class="field"><label for="set-tiktok_url">TikTok</label><input id="set-tiktok_url" name="tiktok_url" type="url" maxlength="300" placeholder="https://" aria-describedby="set-tiktok_url-error"><p class="field-error" id="set-tiktok_url-error"></p></div>
+            </div>
+          </fieldset>
+          <button class="btn btn-dark" type="submit" id="settings-submit"><span class="btn-label">Save settings</span><span class="spinner" aria-hidden="true" hidden></span></button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product editor -->
+  <dialog class="modal" id="menu-dialog" aria-labelledby="menu-dialog-title">
+    <form id="menu-form" novalidate>
+      <h2 id="menu-dialog-title">Add product</h2>
+      <div class="form-alert" id="menu-form-alert" role="alert" hidden></div>
+      <div class="field"><label for="item-name">Product name</label><input id="item-name" name="name" type="text" maxlength="80" required aria-describedby="item-name-error"><p class="field-error" id="item-name-error"></p></div>
+      <div class="field"><label for="item-description">Description</label><textarea id="item-description" name="description" rows="3" maxlength="300" required aria-describedby="item-description-error"></textarea><p class="field-error" id="item-description-error"></p></div>
+      <div class="form-row">
+        <div class="field"><label for="item-price">Price (₱)</label><input id="item-price" name="price" type="text" inputmode="decimal" maxlength="9" placeholder="0.00" required aria-describedby="item-price-error"><p class="field-error" id="item-price-error"></p></div>
+        <div class="field"><label for="item-categoryId">Category</label><select id="item-categoryId" name="categoryId" required aria-describedby="item-categoryId-error"></select><p class="field-error" id="item-categoryId-error"></p></div>
+      </div>
+      <div class="field"><label for="item-imageUrl">Image <span class="optional">(path under /images/ or https:// URL)</span></label><input id="item-imageUrl" name="imageUrl" type="text" maxlength="500" placeholder="/images/menu/hot-coffee.svg" aria-describedby="item-imageUrl-error"><p class="field-error" id="item-imageUrl-error"></p></div>
+      <div class="check-row">
+        <label><input type="checkbox" id="item-isAvailable" name="isAvailable"> Available</label>
+        <label><input type="checkbox" id="item-isBestseller" name="isBestseller"> Bestseller</label>
+        <label><input type="checkbox" id="item-isFeatured" name="isFeatured"> Featured on homepage</label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-small" type="button" data-close>Cancel</button>
+        <button class="btn btn-dark btn-small" type="submit" id="menu-form-submit"><span class="btn-label">Save</span><span class="spinner" aria-hidden="true" hidden></span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Table editor -->
+  <dialog class="modal" id="table-dialog" aria-labelledby="table-dialog-title">
+    <form id="table-form" novalidate>
+      <h2 id="table-dialog-title">Add table</h2>
+      <div class="form-alert" id="table-form-alert" role="alert" hidden></div>
+      <div class="field"><label for="table-tableNumber">Table name or number</label><input id="table-tableNumber" name="tableNumber" type="text" maxlength="30" required aria-describedby="table-tableNumber-error"><p class="field-error" id="table-tableNumber-error"></p></div>
+      <div class="field"><label for="table-capacity">Seating capacity</label><input id="table-capacity" name="capacity" type="number" min="1" max="50" required aria-describedby="table-capacity-error"><p class="field-error" id="table-capacity-error"></p></div>
+      <div class="check-row"><label><input type="checkbox" id="table-isActive" name="isActive"> Active (accepts reservations)</label></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-small" type="button" data-close>Cancel</button>
+        <button class="btn btn-dark btn-small" type="submit" id="table-form-submit"><span class="btn-label">Save</span><span class="spinner" aria-hidden="true" hidden></span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Generic details / confirmation dialog -->
+  <dialog class="modal modal-wide" id="info-dialog" aria-labelledby="info-dialog-title">
+    <h2 id="info-dialog-title"></h2>
+    <div id="info-dialog-body"></div>
+    <div class="modal-actions" id="info-dialog-actions"></div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
