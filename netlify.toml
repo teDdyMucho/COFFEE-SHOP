@@ -1,0 +1,57 @@
+# Netlify configuration for The Daily Brew Café
+#
+# Netlify serves the website's pages, styles, scripts and images from /public.
+# The Node.js server (Express + SQLite: menu, reservations, admin, chatbot)
+# cannot run on Netlify. Deploy it to a host with a persistent disk
+# (Render, Railway, Fly.io, a VPS…) and put its address in the /api redirect
+# below. Netlify then forwards every /api/* request to it, so the browser
+# still talks to one address and admin sign-in cookies keep working.
+
+[build]
+  publish = "public"
+  # Copy the icon library from node_modules into the published folder
+  # (the Node server normally serves it at /vendor/lucide.min.js).
+  command = "mkdir -p public/vendor && cp node_modules/lucide/dist/umd/lucide.min.js public/vendor/lucide.min.js"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# ---- API → Node.js server ---------------------------------------------------
+# Replace BACKEND-ADDRESS with the https address of your deployed Node server,
+# e.g. https://daily-brew-api.onrender.com  (no trailing slash).
+[[redirects]]
+  from = "/api/*"
+  to = "https://BACKEND-ADDRESS/api/:splat"
+  status = 200
+  force = true
+
+# ---- Page addresses -----------------------------------------------------------
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+# ---- Security headers (same policy the Node server sends) ---------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Strict-Transport-Security = "max-age=15552000; includeSubDomains"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
